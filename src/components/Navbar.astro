@@ -1,0 +1,195 @@
+---
+const navLinks = [
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#proceso', label: 'Proceso' },
+  { href: '#carga', label: 'Tipos de Carga' },
+  { href: '#contacto', label: 'Contacto' },
+];
+---
+
+<nav class="navbar" id="navbar">
+  <div class="container navbar-container">
+    <a href="/" class="navbar-brand">
+       <img src="/logo.png" alt="Summit Brokers" class="img-fluid" style="height: 95px;" />
+    </a>
+    
+    <button class="navbar-toggle" id="navbarToggle" aria-label="Abrir menú">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    
+    <div class="navbar-menu" id="navbarMenu">
+      <ul class="navbar-nav">
+        {navLinks.map(link => (
+          <li><a href={link.href} class="nav-link">{link.label}</a></li>
+        ))}
+      </ul>
+      <button class="btn btn-primary" data-modal-open="cotizarModal">Cotizar</button>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--dark-border);
+    z-index: 1000;
+    transition: all 0.3s ease;
+  }
+  
+  .navbar.scrolled {
+    padding: 0.5rem 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  }
+  
+  .navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+  }
+  
+  .navbar-logo {
+    height: 40px;
+    width: auto;
+  }
+  
+  .navbar-menu {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  
+  .navbar-nav {
+    display: flex;
+    list-style: none;
+    gap: 0.5rem;
+  }
+  
+  .nav-link {
+    color: var(--text-gray);
+    font-weight: 500;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.5rem 1rem;
+    transition: color 0.3s ease;
+  }
+  
+  .nav-link:hover {
+    color: var(--text-white);
+  }
+  
+  .navbar-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+  }
+  
+  .navbar-toggle span {
+    width: 25px;
+    height: 2px;
+    background: var(--text-white);
+    transition: all 0.3s ease;
+  }
+  
+  .navbar-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  
+  .navbar-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+  
+  .navbar-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+  
+  @media (max-width: 991px) {
+    .navbar-toggle {
+      display: flex;
+    }
+    
+    .navbar-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--dark-bg);
+      flex-direction: column;
+      padding: 1.5rem;
+      gap: 1.5rem;
+      border-bottom: 1px solid var(--dark-border);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+    }
+    
+    .navbar-menu.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    
+    .navbar-nav {
+      flex-direction: column;
+      width: 100%;
+      text-align: center;
+    }
+    
+    .nav-link {
+      display: block;
+      padding: 0.8rem;
+    }
+    
+    .navbar-menu .btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      navbar?.classList.add('scrolled');
+    } else {
+      navbar?.classList.remove('scrolled');
+    }
+  });
+  
+  // Mobile menu toggle
+  const navbarToggle = document.getElementById('navbarToggle');
+  const navbarMenu = document.getElementById('navbarMenu');
+  
+  navbarToggle?.addEventListener('click', () => {
+    navbarToggle.classList.toggle('active');
+    navbarMenu?.classList.toggle('active');
+  });
+  
+  // Close menu on link click
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      navbarToggle?.classList.remove('active');
+      navbarMenu?.classList.remove('active');
+    });
+  });
+</script>

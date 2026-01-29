@@ -1,0 +1,365 @@
+---
+const cargoOptions = [
+  { value: 'tecnologia', label: 'Tecnología y Electrónicos' },
+  { value: 'mercancia', label: 'Mercancía General' },
+  { value: 'construccion', label: 'Materiales de Construcción' },
+  { value: 'maquinaria', label: 'Maquinaria y Equipos' },
+  { value: 'vehiculos', label: 'Vehículos' },
+  { value: 'menaje', label: 'Menaje de Casa' },
+  { value: 'especial', label: 'Carga Especial' },
+  { value: 'otro', label: 'Otro' }
+];
+
+const originOptions = [
+  { value: 'china', label: 'China' },
+  { value: 'usa', label: 'Estados Unidos' },
+  { value: 'europa', label: 'Europa' },
+  { value: 'otro', label: 'Otro país' }
+];
+---
+
+<div class="modal-overlay" id="cotizarModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14,2 14,8 20,8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+        SOLICITAR COTIZACIÓN
+      </h3>
+      <button class="modal-close" data-modal-close aria-label="Cerrar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    
+    <div class="modal-body">
+      <form id="cotizacionForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="nombre" class="form-label">Nombre Completo *</label>
+            <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Ingrese su nombre" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="empresa" class="form-label">Empresa</label>
+            <input type="text" class="form-control" id="empresa" name="empresa" placeholder="Nombre de su empresa">
+          </div>
+          
+          <div class="form-group">
+            <label for="email" class="form-label">Correo Electrónico *</label>
+            <input type="email" class="form-control" id="email" name="email" placeholder="correo@ejemplo.com" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="telefono" class="form-label">Teléfono / WhatsApp *</label>
+            <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="+57 300 000 0000" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="tipoCarga" class="form-label">Tipo de Carga *</label>
+            <select class="form-control" id="tipoCarga" name="tipoCarga" required>
+              <option value="" selected disabled>Seleccione una opción</option>
+              {cargoOptions.map(option => (
+                <option value={option.value}>{option.label}</option>
+              ))}
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="origen" class="form-label">País de Origen *</label>
+            <select class="form-control" id="origen" name="origen" required>
+              <option value="" selected disabled>Seleccione una opción</option>
+              {originOptions.map(option => (
+                <option value={option.value}>{option.label}</option>
+              ))}
+            </select>
+          </div>
+          
+          <div class="form-group full-width">
+            <label for="descripcion" class="form-label">Descripción de la Mercancía *</label>
+            <textarea class="form-control" id="descripcion" name="descripcion" rows="4" placeholder="Describa los productos que desea importar, cantidades estimadas y cualquier detalle relevante..." required></textarea>
+          </div>
+          
+          <div class="form-group full-width">
+            <label for="comentarios" class="form-label">Comentarios Adicionales</label>
+            <textarea class="form-control" id="comentarios" name="comentarios" rows="2" placeholder="¿Tiene alguna pregunta o requerimiento especial?"></textarea>
+          </div>
+          
+          <div class="form-group full-width">
+            <button type="submit" class="btn btn-primary btn-submit">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22,2 15,22 11,13 2,9 22,2"/>
+              </svg>
+              Enviar Solicitud
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<style>
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    padding: 1rem;
+  }
+  
+  .modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .modal {
+    background: var(--dark-card);
+    border: 1px solid var(--dark-border);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+  }
+  
+  .modal-overlay.active .modal {
+    transform: translateY(0);
+  }
+  
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--dark-border);
+  }
+  
+  .modal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0;
+  }
+  
+  .modal-title svg {
+    color: var(--primary-orange);
+  }
+  
+  .modal-close {
+    background: none;
+    border: none;
+    color: var(--text-gray);
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: color 0.3s ease;
+  }
+  
+  .modal-close:hover {
+    color: var(--text-white);
+  }
+  
+  .modal-body {
+    padding: 2rem;
+  }
+  
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+  
+  .form-group.full-width {
+    grid-column: span 2;
+  }
+  
+  .form-label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-gray);
+    margin-bottom: 0.5rem;
+  }
+  
+  .form-control {
+    width: 100%;
+    background: var(--dark-bg);
+    border: 1px solid var(--dark-border);
+    color: var(--text-white);
+    padding: 0.9rem 1rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+  }
+  
+  .form-control:focus {
+    outline: none;
+    border-color: var(--primary-orange);
+    box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.1);
+  }
+  
+  .form-control::placeholder {
+    color: #555;
+  }
+  
+  select.form-control {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23a0a0a0' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+  }
+  
+  textarea.form-control {
+    resize: none;
+    min-height: 100px;
+  }
+  
+  .btn-submit {
+    width: 100%;
+    padding: 1rem;
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+  }
+  
+  @media (max-width: 600px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .form-group.full-width {
+      grid-column: span 1;
+    }
+    
+    .modal-header {
+      padding: 1rem 1.5rem;
+    }
+    
+    .modal-body {
+      padding: 1.5rem;
+    }
+    
+    .modal-title {
+      font-size: 1.2rem;
+    }
+  }
+</style>
+
+<script>
+  // Modal functionality
+  const modal = document.getElementById('cotizarModal');
+  const openButtons = document.querySelectorAll('[data-modal-open="cotizarModal"]');
+  const closeButton = document.querySelector('[data-modal-close]');
+  
+  function openModal() {
+    modal?.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  
+  function closeModal() {
+    modal?.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  
+  openButtons.forEach(btn => {
+    btn.addEventListener('click', openModal);
+  });
+  
+  closeButton?.addEventListener('click', closeModal);
+  
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      closeModal();
+    }
+  });
+  
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeModal();
+    }
+  });
+  
+  // Form submission
+  const form = document.getElementById('cotizacionForm');
+  
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+    
+    // Validate
+    if (!data.nombre || !data.email || !data.telefono || !data.tipoCarga || !data.origen || !data.descripcion) {
+      // @ts-ignore
+      Swal.fire({
+        icon: 'warning',
+        title: 'Campos Incompletos',
+        text: 'Por favor complete todos los campos obligatorios.',
+        confirmButtonColor: '#ff5a1f',
+        background: '#1a1a1a',
+        color: '#ffffff'
+      });
+      return;
+    }
+    
+    // Show loading
+    // @ts-ignore
+    Swal.fire({
+      title: 'Enviando solicitud...',
+      text: 'Por favor espere',
+      allowOutsideClick: false,
+      allowEscapeKey: false,
+      showConfirmButton: false,
+      background: '#1a1a1a',
+      color: '#ffffff',
+      didOpen: () => {
+        // @ts-ignore
+        Swal.showLoading();
+      }
+    });
+    
+    // Simulate API call (replace with actual endpoint)
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    
+    console.log('Form Data:', data);
+    
+    closeModal();
+    form.reset();
+    
+    // @ts-ignore
+    Swal.fire({
+      icon: 'success',
+      title: '¡Solicitud Enviada!',
+      html: `
+        <p style="margin-bottom: 0.5rem;">Gracias <strong>${data.nombre}</strong>, hemos recibido su solicitud de cotización.</p>
+        <p style="color: #a0a0a0; font-size: 0.9rem;">Nuestro equipo se comunicará con usted a la brevedad al correo <strong>${data.email}</strong></p>
+      `,
+      confirmButtonColor: '#ff5a1f',
+      confirmButtonText: 'Entendido',
+      background: '#1a1a1a',
+      color: '#ffffff'
+    });
+  });
+</script>

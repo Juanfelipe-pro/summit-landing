@@ -1,0 +1,144 @@
+---
+const benefits = [
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+    title: 'ACOMPAÑAMIENTO EXPERTO',
+    description: 'Asesoría personalizada de inicio a fin en cada operación.'
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
+    title: 'TRANSPARENCIA TOTAL',
+    description: 'Claridad en costos, procesos y tiempos de entrega.'
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+    title: 'RED DE ALIADOS',
+    description: 'Proveedores verificados y partners confiables en origen.'
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><rect x="4" y="8" width="6" height="12" rx="1"/><rect x="14" y="4" width="6" height="16" rx="1"/></svg>`,
+    title: 'RESPALDO LEGAL',
+    description: 'Cumplimiento normativo y soporte jurídico especializado.'
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+    title: 'OPTIMIZACIÓN',
+    description: 'Reducción de tiempos y costos en cada etapa.'
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/><path d="M9 12l2 2 4-4"/></svg>`,
+    title: 'ATENCIÓN PERSONALIZADA',
+    description: 'Un equipo dedicado a su operación comercial.'
+  }
+];
+---
+
+<section class="section section-dark" id="porque">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-subtitle">Nuestra Diferencia</span>
+      <h2 class="section-title">¿POR QUÉ <span class="highlight">ELEGIRNOS</span>?</h2>
+    </div>
+    
+    <div class="benefits-grid">
+      {benefits.map((benefit, index) => (
+        <div class="benefit-item animate-on-scroll" style={`animation-delay: ${index * 0.08}s`}>
+          <div class="benefit-icon" set:html={benefit.icon} />
+          <h4 class="benefit-title">{benefit.title}</h4>
+          <p class="benefit-description">{benefit.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .text-center {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.5rem;
+  }
+  
+  .benefit-item {
+    text-align: center;
+    padding: 1.5rem 1rem;
+  }
+  
+  .benefit-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, rgba(255, 90, 31, 0.2) 0%, rgba(255, 90, 31, 0.05) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    color: var(--primary-orange);
+    transition: all 0.3s ease;
+  }
+  
+  .benefit-item:hover .benefit-icon {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(255, 90, 31, 0.3);
+  }
+  
+  .benefit-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+  }
+  
+  .benefit-description {
+    font-size: 0.75rem;
+    color: var(--text-gray);
+    line-height: 1.5;
+    margin: 0;
+  }
+  
+  @media (max-width: 1200px) {
+    .benefits-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .benefits-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .benefit-icon {
+      width: 70px;
+      height: 70px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .benefits-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    
+    .benefit-item {
+      padding: 1rem 0.5rem;
+    }
+    
+    .benefit-icon {
+      width: 60px;
+      height: 60px;
+    }
+    
+    .benefit-title {
+      font-size: 0.85rem;
+    }
+    
+    .benefit-description {
+      font-size: 0.7rem;
+    }
+  }
+</style>

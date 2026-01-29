@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="4" fill="#1a1a1a"/>
+  <!-- Flecha superior izquierda -->
+  <path d="M6 8 L14 16" stroke="#ff5a1f" stroke-width="3" stroke-linecap="round"/>
+  <!-- Flecha inferior izquierda -->
+  <path d="M6 24 L14 16" stroke="#ff5a1f" stroke-width="3" stroke-linecap="round"/>
+  <!-- Línea vertical central -->
+  <path d="M14 6 L14 26" stroke="#ff5a1f" stroke-width="3" stroke-linecap="round"/>
+</svg>

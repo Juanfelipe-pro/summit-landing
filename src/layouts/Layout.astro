@@ -1,0 +1,75 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Agencia colombiana especializada en importaciones desde China. Gestión integral de comercio exterior." } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content={description}>
+  <meta name="keywords" content="importaciones, china, colombia, comercio exterior, logística, aduanas, carga">
+  <meta name="author" content="Summit Private Brokers">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  
+  <title>{title}</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- SweetAlert2 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+</head>
+<body>
+  <slot />
+  
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/573106466489" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16.004 0h-.008C7.174 0 0 7.176 0 16c0 3.5 1.128 6.744 3.046 9.378L1.054 31.29l6.118-1.958A15.9 15.9 0 0016.004 32C24.826 32 32 24.822 32 16S24.826 0 16.004 0zm9.318 22.614c-.396 1.116-1.95 2.042-3.202 2.312-.858.182-1.978.328-5.748-1.236-4.824-2.002-7.928-6.904-8.168-7.224-.23-.32-1.938-2.58-1.938-4.92s1.228-3.49 1.664-3.97c.356-.392.95-.568 1.518-.568.182 0 .346.01.494.018.436.018.654.044 .942.728.36.854 1.238 3.016 1.346 3.236.11.22.22.514.066.806-.144.302-.27.436-.49.69-.22.256-.43.452-.65.728-.2.238-.426.494-.182.968.244.474 1.086 1.792 2.332 2.904 1.602 1.43 2.95 1.872 3.368 2.082.32.16.7.14.954-.12.32-.328.716-.87 1.118-1.406.286-.382.646-.428.998-.288.356.13 2.254 1.064 2.64 1.258.386.194.644.29.738.452.092.162.092.944-.304 2.06z"/>
+    </svg>
+    <span class="tooltip">¡Escríbenos!</span>
+  </a>
+  
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    // Scroll animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.animate-on-scroll').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
+
+<style is:global>
+  @import '../styles/global.css';
+</style>

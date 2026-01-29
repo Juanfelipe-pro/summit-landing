@@ -1,0 +1,201 @@
+---
+const steps = [
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>`,
+    label: 'PASO 1',
+    title: 'ORIGEN',
+    description: 'Búsqueda, verificación de proveedores y negociación comercial'
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>`,
+    label: 'PASO 2',
+    title: 'GESTIÓN',
+    description: 'Contratos, pagos internacionales y control documental'
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>`,
+    label: 'PASO 3',
+    title: 'TRANSPORTE',
+    description: 'Coordinación de carga marítima y aérea internacional'
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><path d="m9 15 2 2 4-4"/></svg>`,
+    label: 'PASO 4',
+    title: 'ADUANA',
+    description: 'Clasificación arancelaria, DIAN y nacionalización'
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/><path d="M14 22H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10l4 4v4"/><circle cx="8" cy="18" r="2"/><path d="M10 18h8"/></svg>`,
+    label: 'PASO 5',
+    title: 'ENTREGA',
+    description: 'Transporte interno y última milla en Colombia'
+  }
+];
+---
+
+<section class="process-section" id="proceso">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-subtitle">Cadena de Servicio</span>
+      <h2 class="section-title">TODO EL PROCESO, <span class="highlight">UN SOLO ALIADO</span></h2>
+    </div>
+    
+    <div class="process-wrapper">
+      <div class="process-line"></div>
+      <div class="process-grid">
+        {steps.map((step, index) => (
+          <div class="process-step animate-on-scroll" style={`animation-delay: ${index * 0.1}s`}>
+            <div class="step-icon-wrapper">
+              <div class="step-icon" set:html={step.icon} />
+            </div>
+            <span class="step-label">{step.label}</span>
+            <h3 class="step-title">{step.title}</h3>
+            <p class="step-description">{step.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .process-section {
+    padding: 6rem 0;
+    background-color: var(--dark-section);
+  }
+
+  .text-center {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  
+  .process-wrapper {
+    position: relative;
+  }
+  
+  .process-line {
+    position: absolute;
+    top: 45px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: var(--dark-border);
+    z-index: 0;
+  }
+  
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .process-step {
+    text-align: center;
+  }
+  
+  .step-icon-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+  
+  .step-icon {
+    width: 90px;
+    height: 90px;
+    background: var(--dark-section);
+    border: 1px solid var(--dark-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-orange);
+    transition: all 0.3s ease;
+  }
+  
+  .process-step:hover .step-icon {
+    border-color: var(--primary-orange);
+    box-shadow: 0 0 20px rgba(255, 90, 31, 0.15);
+    transform: scale(1.05);
+  }
+  
+  .step-label {
+    font-size: 0.7rem;
+    color: var(--primary-orange);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+  
+  .step-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    margin-bottom: 0.75rem;
+    color: var(--text-white);
+  }
+  
+  .step-description {
+    font-size: 0.85rem;
+    color: var(--text-gray);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0 0.5rem;
+  }
+  
+  @media (max-width: 1024px) {
+    .process-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem 1.5rem;
+    }
+    
+    .process-line {
+      display: none;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .process-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem 1rem;
+    }
+    
+    .step-icon {
+      width: 80px;
+      height: 80px;
+    }
+    
+    .step-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .process-section {
+      padding: 4rem 0;
+    }
+    
+    .process-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem 0.75rem;
+    }
+    
+    .step-icon {
+      width: 70px;
+      height: 70px;
+    }
+    
+    .step-title {
+      font-size: 1.2rem;
+    }
+    
+    .step-description {
+      font-size: 0.75rem;
+      padding: 0;
+    }
+  }
+</style>
