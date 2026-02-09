@@ -72,7 +72,9 @@ const benefits = [
   .benefit-icon {
     width: 80px;
     height: 80px;
-    background: linear-gradient(135deg, rgba(255, 90, 31, 0.2) 0%, rgba(255, 90, 31, 0.05) 100%);
+    background: rgba(255, 90, 31, 0.1);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 90, 31, 0.2);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -92,11 +94,12 @@ const benefits = [
     font-size: 0.95rem;
     letter-spacing: 1px;
     margin-bottom: 0.5rem;
+    color: var(--text-primary);
   }
   
   .benefit-description {
     font-size: 0.75rem;
-    color: var(--text-gray);
+    color: var(--text-secondary);
     line-height: 1.5;
     margin: 0;
   }

@@ -36,17 +36,17 @@ const navLinks = [
     top: 0;
     left: 0;
     right: 0;
-    background-color: rgba(10, 10, 10, 0.95);
+    background-color: rgba(24, 24, 27, 0.95);
     backdrop-filter: blur(10px);
     padding: 1rem 0;
-    border-bottom: 1px solid var(--dark-border);
+    border-bottom: 1px solid var(--border-color);
     z-index: 1000;
     transition: all 0.3s ease;
   }
   
   .navbar.scrolled {
     padding: 0.5rem 0;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   }
   
   .navbar-container {
@@ -78,7 +78,7 @@ const navLinks = [
   }
   
   .nav-link {
-    color: var(--text-gray);
+    color: var(--text-secondary);
     font-weight: 500;
     font-size: 0.85rem;
     text-transform: uppercase;
@@ -88,7 +88,7 @@ const navLinks = [
   }
   
   .nav-link:hover {
-    color: var(--text-white);
+    color: var(--primary-orange);
   }
   
   .navbar-toggle {
@@ -104,7 +104,7 @@ const navLinks = [
   .navbar-toggle span {
     width: 25px;
     height: 2px;
-    background: var(--text-white);
+    background: var(--text-primary);
     transition: all 0.3s ease;
   }
   
@@ -130,15 +130,16 @@ const navLinks = [
       top: 100%;
       left: 0;
       right: 0;
-      background: var(--dark-bg);
+      background: var(--bg-primary);
       flex-direction: column;
       padding: 1.5rem;
       gap: 1.5rem;
-      border-bottom: 1px solid var(--dark-border);
+      border-bottom: 1px solid var(--border-color);
       opacity: 0;
       visibility: hidden;
       transform: translateY(-10px);
       transition: all 0.3s ease;
+      box-shadow: var(--shadow-md);
     }
     
     .navbar-menu.active {

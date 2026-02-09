@@ -69,7 +69,7 @@ const cargoTypes = [
 
 <style>
   .cargo-section {
-    background: linear-gradient(135deg, var(--dark-bg) 0%, var(--dark-section) 100%);
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
   }
   
   .cargo-wrapper {
@@ -84,7 +84,7 @@ const cargoTypes = [
   }
   
   .cargo-description {
-    color: var(--text-gray);
+    color: var(--text-secondary);
     line-height: 1.8;
     margin-bottom: 2rem;
     font-size: 1rem;
@@ -105,7 +105,7 @@ const cargoTypes = [
   
   .cargo-route span {
     font-size: 0.75rem;
-    color: var(--text-gray);
+    color: var(--text-secondary);
     text-transform: uppercase;
     letter-spacing: 2px;
   }
@@ -117,16 +117,19 @@ const cargoTypes = [
   }
   
   .cargo-card {
-    background: var(--dark-card);
-    border: 1px solid var(--dark-border);
+    background: var(--bg-card);
+    backdrop-filter: blur(var(--backdrop-blur));
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 1.5rem;
     transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
   }
   
   .cargo-card:hover {
     border-color: var(--primary-orange);
     transform: translateX(5px);
+    box-shadow: var(--shadow-md);
   }
   
   .cargo-icon {
@@ -139,12 +142,12 @@ const cargoTypes = [
     font-size: 1rem;
     letter-spacing: 1px;
     margin-bottom: 0.5rem;
-    color: var(--text-white);
+    color: var(--text-primary);
   }
   
   .cargo-desc {
     font-size: 0.8rem;
-    color: var(--text-gray);
+    color: var(--text-secondary);
     margin: 0;
     line-height: 1.5;
   }

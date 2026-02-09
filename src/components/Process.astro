@@ -61,7 +61,7 @@ const steps = [
 <style>
   .process-section {
     padding: 6rem 0;
-    background-color: var(--dark-section);
+    background-color: var(--bg-secondary);
   }
 
   .text-center {
@@ -79,7 +79,7 @@ const steps = [
     left: 10%;
     right: 10%;
     height: 1px;
-    background: var(--dark-border);
+    background: var(--border-color);
     z-index: 0;
   }
   
@@ -104,14 +104,16 @@ const steps = [
   .step-icon {
     width: 90px;
     height: 90px;
-    background: var(--dark-section);
-    border: 1px solid var(--dark-border);
+    background: var(--bg-card);
+    backdrop-filter: blur(var(--backdrop-blur));
+    border: 1px solid var(--border-color);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--primary-orange);
     transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
   }
   
   .process-step:hover .step-icon {
@@ -135,12 +137,12 @@ const steps = [
     font-size: 1.4rem;
     letter-spacing: 2px;
     margin-bottom: 0.75rem;
-    color: var(--text-white);
+    color: var(--text-primary);
   }
   
   .step-description {
     font-size: 0.85rem;
-    color: var(--text-gray);
+    color: var(--text-secondary);
     line-height: 1.6;
     margin: 0;
     padding: 0 0.5rem;

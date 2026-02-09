@@ -81,13 +81,15 @@ const services = [
   }
   
   .service-card {
-    background: var(--dark-card);
-    border: 1px solid var(--dark-border);
+    background: var(--bg-card);
+    backdrop-filter: blur(var(--backdrop-blur));
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 2rem;
     transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
+    box-shadow: var(--shadow-sm);
   }
   
   .service-card::before {
@@ -104,6 +106,7 @@ const services = [
   .service-card:hover {
     border-color: var(--primary-orange);
     transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
   }
   
   .service-card:hover::before {
@@ -127,12 +130,12 @@ const services = [
     font-size: 1.1rem;
     letter-spacing: 1px;
     margin-bottom: 0.8rem;
-    color: var(--text-white);
+    color: var(--text-primary);
   }
   
   .service-description {
     font-size: 0.85rem;
-    color: var(--text-gray);
+    color: var(--text-secondary);
     line-height: 1.6;
     margin: 0;
   }

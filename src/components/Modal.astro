@@ -131,8 +131,9 @@ const originOptions = [
   }
   
   .modal {
-    background: var(--dark-card);
-    border: 1px solid var(--dark-border);
+    background: rgba(30, 30, 35, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
     border-radius: 12px;
     width: 100%;
     max-width: 700px;
@@ -140,6 +141,7 @@ const originOptions = [
     overflow-y: auto;
     transform: translateY(20px);
     transition: transform 0.3s ease;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
   }
   
   .modal-overlay.active .modal {
@@ -318,8 +320,11 @@ const originOptions = [
         title: 'Campos Incompletos',
         text: 'Por favor complete todos los campos obligatorios.',
         confirmButtonColor: '#ff5a1f',
-        background: '#1a1a1a',
-        color: '#ffffff'
+        background: '#1e1e23',
+        color: '#f4f4f5',
+        customClass: {
+          popup: 'glass-popup'
+        }
       });
       return;
     }
@@ -332,8 +337,11 @@ const originOptions = [
       allowOutsideClick: false,
       allowEscapeKey: false,
       showConfirmButton: false,
-      background: '#1a1a1a',
-      color: '#ffffff',
+      background: '#1e1e23',
+      color: '#f4f4f5',
+      customClass: {
+        popup: 'glass-popup'
+      },
       didOpen: () => {
         // @ts-ignore
         Swal.showLoading();
@@ -354,12 +362,15 @@ const originOptions = [
       title: '¡Solicitud Enviada!',
       html: `
         <p style="margin-bottom: 0.5rem;">Gracias <strong>${data.nombre}</strong>, hemos recibido su solicitud de cotización.</p>
-        <p style="color: #a0a0a0; font-size: 0.9rem;">Nuestro equipo se comunicará con usted a la brevedad al correo <strong>${data.email}</strong></p>
+        <p style="color: #a1a1aa; font-size: 0.9rem;">Nuestro equipo se comunicará con usted a la brevedad al correo <strong>${data.email}</strong></p>
       `,
       confirmButtonColor: '#ff5a1f',
       confirmButtonText: 'Entendido',
-      background: '#1a1a1a',
-      color: '#ffffff'
+      background: '#1e1e23',
+      color: '#f4f4f5',
+      customClass: {
+        popup: 'glass-popup'
+      }
     });
   });
 </script>
